@@ -19,19 +19,7 @@ Bem vindo(a)! Este é um projeto de Cartão Interativo desenvolvido com HTML, CS
 
 ## 🚀 Como Executar o Projeto
 
-1. Clone este repositório:
-
-```bash
-git clone https://github.com/JhenniferK/CartaoInterativo.git
-```
-
-2. Acesse a pasta do projeto:
-
-```bash
-cd CartaoInterativo
-```
-
-3. Abra o arquivo ```index.html``` no navegador.
+Acesse: https://jhenniferk.github.io/CartaoInterativo/
 
 ## 💡 Melhorias Futuras
 
