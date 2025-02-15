@@ -1,4 +1,4 @@
-# Cartão Interativo
+# Meu Cartão
 
 Bem vindo(a)! Este é um projeto de Cartão Interativo desenvolvido com HTML, CSS e JavaScript. O objetivo do projeto é criar um cartão moderno e dinâmico que reage a interações do usuário.
 
@@ -19,7 +19,7 @@ Bem vindo(a)! Este é um projeto de Cartão Interativo desenvolvido com HTML, CS
 
 ## 🚀 Como Executar o Projeto
 
-Acesse: https://jhenniferk.github.io/CartaoInterativo/
+Acesse: https://jhenniferk.github.io/MeuCartao/
 
 ## 💡 Melhorias Futuras
 
