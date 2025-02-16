@@ -19,7 +19,7 @@ Bem vindo(a)! Este é um projeto simples de Cartão Interativo desenvolvido com 
 
 ## 🚀 Como Executar o Projeto
 
-Acesse: https://jhenniferk.github.io/MeuCartao/
+[Clique Aqui](https://jhenniferk.github.io/MeuCartao/)
 
 ## 💡 Melhorias Futuras
 
