@@ -63,10 +63,11 @@ body {
 }
 
 .languages img {
-  width: 50px;
-  height: 50px;
+  width: 55px;
+  height: 55px;
+  padding: 2px;
   border-radius: 30%;
-  border: 2.5px solid #ea55a2;
+  border: 1.5px solid #ea55a2;
   transition: transform 0.3s ease;
 }
 
