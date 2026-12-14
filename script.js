@@ -20,6 +20,15 @@ const reduzMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").mat
 const $ = (sel, ctx = document) => ctx.querySelector(sel);
 const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
 
+let toastTimer;
+function showMessage(text) {
+  const toast = $(".toast");
+  toast.textContent = text;
+  toast.classList.add("is-visible");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove("is-visible"), 2400);
+}
+
 $(".theme-toggle").addEventListener("click", () => {
   const root = document.documentElement;
   const novo = root.dataset.theme === "escuro" ? "claro" : "escuro";
@@ -191,4 +200,140 @@ if ("IntersectionObserver" in window) {
 } else {
   carregarRepos();
 }
+
+function baixarVCard() {
+  const [primeiro, ...resto] = CONFIG.nome.split(" ");
+  const linhas = [
+    "BEGIN:VCARD",
+    "VERSION:3.0",
+    `N:${resto.join(" ")};${primeiro};;;`,
+    `FN:${CONFIG.nome}`,
+    `ORG:${CONFIG.empresa}`,
+    `TITLE:${CONFIG.cargo}`,
+    CONFIG.email && `EMAIL;TYPE=INTERNET:${CONFIG.email}`,
+    `URL:${CONFIG.site}`,
+    `URL;TYPE=GitHub:${CONFIG.github}`,
+    `URL;TYPE=LinkedIn:${CONFIG.linkedin}`,
+    `X-SOCIALPROFILE;TYPE=instagram:${CONFIG.instagram}`,
+    "END:VCARD",
+  ].filter(Boolean);
+
+  const blob = new Blob([linhas.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "jhennifer-kelly.vcf";
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showMessage("Contato baixado. Abra o arquivo para salvar na agenda.");
+}
+
+function carregarScript(src) {
+  return new Promise((ok, falha) => {
+    const s = document.createElement("script");
+    s.src = src;
+    s.onload = ok;
+    s.onerror = falha;
+    document.head.append(s);
+  });
+}
+
+async function abrirQR() {
+  const dialog = $("#qr-dialog");
+  const alvo = $("#qr-code");
+  try {
+    if (!window.qrcode) {
+      await carregarScript("https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js");
+    }
+    if (!alvo.firstChild) {
+      const qr = window.qrcode(0, "M");
+      qr.addData(CONFIG.site);
+      qr.make();
+      const img = document.createElement("img");
+      img.src = qr.createDataURL(8, 0);
+      img.alt = `QR code para ${CONFIG.site}`;
+      img.style.imageRendering = "pixelated";
+      alvo.append(img);
+    }
+    dialog.showModal();
+  } catch (e) {
+    showMessage("Não foi possível gerar o QR code agora.");
+  }
+}
+
+async function compartilhar() {
+  const dados = { title: `${CONFIG.nome} · Cartão`, text: "Conheça meu cartão:", url: CONFIG.site };
+  if (navigator.share) {
+    try { await navigator.share(dados); } catch (e) {}
+    return;
+  }
+  copiar(CONFIG.site, "Link do cartão copiado!");
+}
+
+async function copiar(texto, aviso) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    showMessage(aviso);
+  } catch (e) {
+    showMessage(texto);
+  }
+}
+
+let audio;
+function tocarAcorde() {
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  const freqs = [82.41, 123.47, 164.81, 207.65, 246.94, 329.63];
+  const sr = audio.sampleRate;
+  const cordas = $$(".strings span").reverse();
+
+  freqs.forEach((f, i) => {
+    const n = Math.floor(sr * 2.5);
+    const buffer = audio.createBuffer(1, n, sr);
+    const d = buffer.getChannelData(0);
+    const p = Math.round(sr / f);
+    for (let k = 0; k < p; k++) d[k] = Math.random() * 2 - 1;
+    for (let k = p; k < n; k++) d[k] = 0.996 * 0.5 * (d[k - p] + d[k - p + 1]);
+
+    const src = audio.createBufferSource();
+    const ganho = audio.createGain();
+    ganho.gain.value = 0.18;
+    src.buffer = buffer;
+    src.connect(ganho).connect(audio.destination);
+    const atraso = i * 0.035;
+    src.start(audio.currentTime + atraso);
+
+    const corda = cordas[i];
+    if (corda && !reduzMovimento) {
+      setTimeout(() => {
+        corda.classList.remove("is-vibrating");
+        void corda.offsetWidth;
+        corda.classList.add("is-vibrating");
+      }, atraso * 1000);
+    }
+  });
+}
+
+const ACOES = {
+  vcard: baixarVCard,
+  qr: abrirQR,
+  "close-qr": () => $("#qr-dialog").close(),
+  share: compartilhar,
+  email: () => copiar(CONFIG.email, "E-mail copiado!"),
+  strum: tocarAcorde,
+};
+
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-action]");
+  if (btn && ACOES[btn.dataset.action]) ACOES[btn.dataset.action]();
+});
+
+$("#qr-dialog").addEventListener("click", (e) => {
+  const r = e.currentTarget.getBoundingClientRect();
+  const fora = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  if (e.target === e.currentTarget && fora) e.currentTarget.close();
+});
+
+if (CONFIG.email) $$('[data-action="email"]').forEach((b) => (b.hidden = false));
 $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
