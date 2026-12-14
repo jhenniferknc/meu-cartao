@@ -131,8 +131,9 @@ $$(".filters .chip").forEach((chip) => {
 $$(".tile").forEach((tile) => {
   tile.addEventListener("pointermove", (e) => {
     const r = tile.getBoundingClientRect();
-    tile.style.setProperty("--mx", `${e.clientX - r.left}px`);
-    tile.style.setProperty("--my", `${e.clientY - r.top}px`);
+    const zoom = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+    tile.style.setProperty("--mx", `${(e.clientX - r.left) / zoom}px`);
+    tile.style.setProperty("--my", `${(e.clientY - r.top) / zoom}px`);
   });
 });
 

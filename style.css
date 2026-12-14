@@ -41,9 +41,18 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 
+/* Em telas largas, amplia a página toda (como o zoom do navegador),
+   mantendo sempre pelo menos 1280px de largura útil para o layout. */
+:root { --zoom: 1; }
+@media (min-width: 1440px) { :root { --zoom: 1.125; } }
+@media (min-width: 1600px) { :root { --zoom: 1.25; } }
+@media (min-width: 1760px) { :root { --zoom: 1.375; } }
+@media (min-width: 1920px) { :root { --zoom: 1.5; } }
+html { zoom: var(--zoom); }
+
 body {
   margin: 0;
-  min-height: 100vh;
+  min-height: calc(100vh / var(--zoom));
   background: var(--bg);
   color: var(--text);
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -153,8 +162,8 @@ svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
 .theme-toggle .icon-moon { fill: currentColor; stroke: none; }
 
 .hero {
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh / var(--zoom));
+  min-height: calc(100svh / var(--zoom));
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 100px 16px 40px;
   perspective: 1200px;
