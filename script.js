@@ -2,7 +2,7 @@ const CONFIG = {
   nome: "Jhennifer Kelly",
   cargo: "Desenvolvedora full stack",
   empresa: "Synchro",
-  site: "https://jhenniferknc.github.io/MeuCartao/",
+  site: "https://jhenniferknc.github.io/meu-cartao/",
   github: "https://github.com/jhenniferknc",
   githubUser: "jhenniferknc",
   linkedin: "https://www.linkedin.com/in/jhennifer-kelly-870269258/",
