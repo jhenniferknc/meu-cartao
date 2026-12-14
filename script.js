@@ -5,7 +5,7 @@ const CONFIG = {
   site: "https://jhenniferknc.github.io/meu-cartao/",
   github: "https://github.com/jhenniferknc",
   githubUser: "jhenniferknc",
-  linkedin: "https://www.linkedin.com/in/jhennifer-kelly-870269258/",
+  linkedin: "https://www.linkedin.com/in/jhenniferknc/",
   instagram: "https://instagram.com/jhenniferknc",
   email: "",
   telefone: "+55 83 99929-8063",
