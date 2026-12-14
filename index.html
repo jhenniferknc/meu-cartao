@@ -4,35 +4,107 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cartão Pessoal - Jhennifer</title>
+  <title>Jhennifer Kelly · Desenvolvedora</title>
+  <meta name="description" content="Jhennifer Kelly: Analista e Desenvolvedora de Sistemas formada pelo IFPB, desenvolvedora na Synchro (Synchro4Me) e explorando IA com desenvolvimento orientado a especificações (SDD).">
+  <meta name="theme-color" content="#c2185b">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Jhennifer Kelly · Desenvolvedora">
+  <meta property="og:description" content="Transformo requisitos complicados em telas que as pessoas entendem de primeira.">
+  <meta property="og:url" content="https://jhenniferknc.github.io/MeuCartao/">
+  <meta property="og:image" content="https://jhenniferknc.github.io/MeuCartao/images/foto-pessoal.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ec4899'/%3E%3Cstop offset='1' stop-color='%239333ea'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='26' font-weight='700' fill='white' text-anchor='middle'%3EJK%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add("js");
+      var saved = null;
+      try { saved = localStorage.getItem("tema"); } catch (e) {}
+      var dark = saved ? saved === "escuro" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      root.dataset.theme = dark ? "escuro" : "claro";
+    })();
+  </script>
+  <script src="script.js" defer></script>
 </head>
 
 <body>
-  <div class="card">
-    <div class="top">
-      <img src="images/foto-pessoal.jpg" alt="Foto do usuário">
-      <h1>Jhennifer Kelly</h1>
-      <p>Graduanda em Análise e Desenvolvimento de Sistemas pelo Instituto Federal da Paraíba.</p>
-    </div>
-    
-    <div class="languages">
-      <img src="images/python.png" alt="Python">
-      <img src="images/html5.png" alt="HTML5">
-      <img src="images/css3.png" alt="CSS3">
-      <img src="images/javascript.png" alt="JavaScript">
-      <img src="images/java.png" alt="Java">
-    </div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
-    <div class="redes">
-      <div class="buttons">
-        <a href="https://github.com/JhenniferK" target="_blank"><i class="fab fa-github"></i> GitHub</a>
-        <a href="https://instagram.com/jhenniferknc" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
-        <a href="https://www.linkedin.com/in/jhennifer-kelly-870269258/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-      </div>
-    </div>
+  <div class="bg" aria-hidden="true">
+    <span class="blob blob--1"></span>
+    <span class="blob blob--2"></span>
+    <span class="blob blob--3"></span>
+    <span class="grain"></span>
   </div>
+
+  <header class="nav">
+    <a class="nav__brand" href="#inicio" aria-label="Início">JK</a>
+    <button class="icon-btn theme-toggle" type="button" aria-label="Alternar tema claro/escuro">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+    </button>
+  </header>
+
+  <main id="conteudo">
+
+    <section id="inicio" class="hero">
+      <article class="card" id="cartao">
+        <div class="card__glare" aria-hidden="true"></div>
+
+        <div class="card__photo">
+          <img src="images/foto-pessoal.jpg" alt="Foto de Jhennifer Kelly" width="132" height="132">
+        </div>
+
+        <span class="badge"><span class="badge__dot" aria-hidden="true"></span>Synchro · Synchro4Me</span>
+
+        <h1 class="card__name">Jhennifer Kelly</h1>
+
+        <p class="card__role">
+          <span class="sr-only">Desenvolvedora full stack. Frontend com olhar de analista.</span>
+          <span class="typed" aria-hidden="true">Desenvolvedora full stack</span><span class="caret" aria-hidden="true"></span>
+        </p>
+
+        <p class="card__bio">
+          Analista e Desenvolvedora de Sistemas formada pelo IFPB. Gosto de transformar interfaces complexas em
+          experiências claras e hoje estou explorando soluções com IA no desenvolvimento orientado a especificações (SDD).
+        </p>
+
+        <ul class="socials" aria-label="Redes sociais">
+          <li>
+            <a href="https://github.com/jhenniferknc" target="_blank" rel="noopener" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.3.76-1.6-2.67-.31-5.47-1.34-5.47-5.94 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22v3.29c0 .32.21.7.82.58A12 12 0 0 0 12 .3"/></svg>
+              <span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/jhennifer-kelly-870269258/" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="currentColor"/><rect x="5.5" y="9.5" width="3" height="9" fill="var(--icon-cut)"/><circle cx="7" cy="6.5" r="1.8" fill="var(--icon-cut)"/><path fill="var(--icon-cut)" d="M10.8 9.5h2.9v1.3c.5-.9 1.6-1.5 3-1.5 2.4 0 3.3 1.5 3.3 4v5.2h-3v-4.6c0-1.2-.3-2-1.4-2s-1.8.8-1.8 2v4.6h-3z"/></svg>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://instagram.com/jhenniferknc" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg>
+              <span>Instagram</span>
+            </a>
+          </li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© <span data-year>2026</span> Jhennifer Kelly · Feito com HTML, CSS e JavaScript</p>
+  </footer>
 </body>
 
 </html>
