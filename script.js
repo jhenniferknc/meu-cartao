@@ -68,4 +68,60 @@ if (!reduzMovimento) {
   }
   setTimeout(passo, 2600);
 })();
+
+$$(".grid, .facts, .skills").forEach((grupo) => {
+  [...grupo.children].forEach((el, i) => el.style.setProperty("--d", `${i * 0.08}s`));
+});
+
+if ("IntersectionObserver" in window) {
+  const revelar = new IntersectionObserver((entradas) => {
+    entradas.forEach((ent) => {
+      if (ent.isIntersecting) {
+        ent.target.classList.add("is-visible");
+        revelar.unobserve(ent.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  $$(".reveal").forEach((el) => revelar.observe(el));
+
+  const links = $$(".nav__links a");
+  const ativo = new IntersectionObserver((entradas) => {
+    entradas.forEach((ent) => {
+      if (!ent.isIntersecting) return;
+      links.forEach((a) => a.classList.toggle("is-active", a.getAttribute("href") === `#${ent.target.id}`));
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  $$("main section[id]").forEach((s) => ativo.observe(s));
+} else {
+  $$(".reveal").forEach((el) => el.classList.add("is-visible"));
+}
+
+$$(".filters .chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    const filtro = chip.dataset.filter;
+    $$(".filters .chip").forEach((c) => {
+      const on = c === chip;
+      c.classList.toggle("is-active", on);
+      c.setAttribute("aria-pressed", String(on));
+    });
+    $$(".tile").forEach((tile) => {
+      const mostra = filtro === "todos" || tile.dataset.cat === filtro;
+      tile.classList.toggle("is-hidden", !mostra);
+      if (mostra) {
+        tile.classList.add("is-visible");
+        tile.classList.remove("is-entering");
+        void tile.offsetWidth;
+        tile.classList.add("is-entering");
+      }
+    });
+  });
+});
+
+$$(".tile").forEach((tile) => {
+  tile.addEventListener("pointermove", (e) => {
+    const r = tile.getBoundingClientRect();
+    tile.style.setProperty("--mx", `${e.clientX - r.left}px`);
+    tile.style.setProperty("--my", `${e.clientY - r.top}px`);
+  });
+});
 $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));

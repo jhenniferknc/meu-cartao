@@ -48,6 +48,12 @@
 
   <header class="nav">
     <a class="nav__brand" href="#inicio" aria-label="Início">JK</a>
+    <nav aria-label="Seções">
+      <ul class="nav__links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#destaques">Destaques</a></li>
+      </ul>
+    </nav>
     <button class="icon-btn theme-toggle" type="button" aria-label="Alternar tema claro/escuro">
       <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
       <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
@@ -99,6 +105,111 @@
           </li>
         </ul>
       </article>
+
+      <a class="scroll-hint" href="#sobre">
+        <span>Conheça mais</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+    </section>
+
+    <section id="sobre" class="section">
+      <div class="container">
+        <p class="eyebrow reveal">Sobre mim</p>
+        <blockquote class="quote reveal">
+          “Transformo requisitos complicados em telas que as pessoas entendem de primeira.”
+        </blockquote>
+
+        <div class="about">
+          <div class="about__text reveal">
+            <p>
+              Sou Analista e Desenvolvedora de Sistemas formada pelo IFPB. Desde janeiro de 2026 atuo como bolsista de
+              projeto PD&amp;I (Embrapii) na <strong>Synchro</strong>, trabalhando como desenvolvedora frontend na
+              plataforma <strong>Synchro4Me</strong>. Já passei por módulos como ICMS/IPI, Corporativo, EFD-REINF e
+              PIS/Cofins, lidando no dia a dia com tabelas, formulários e fluxos de apuração que precisam ser ao mesmo
+              tempo robustos e fáceis de usar.
+            </p>
+            <p>
+              Recentemente migrei para o squad de <strong>SDD (Spec-Driven Development)</strong>, focado em soluções com
+              inteligência artificial. Estudo UX, arquitetura da informação e jornada do usuário para construir
+              interfaces que façam sentido para quem as usa.
+            </p>
+            <p>
+              Minha trajetória também passa pela pesquisa e pela extensão: participei do projeto
+              <strong>Interconecta</strong>, um sistema de irrigação com IoT (LoRa/ESP8266) cujo relatório final está
+              virando artigo científico, e criei as skills do projeto <strong>SheDevs</strong>. Também fui convidada
+              para ministrar um curso rápido de Figma no hackathon da semana de tecnologia e inovação do IFPB.
+            </p>
+          </div>
+
+          <ul class="facts">
+            <li class="fact reveal"><span class="fact__label">Formação</span><span class="fact__value">ADS · IFPB</span></li>
+            <li class="fact reveal"><span class="fact__label">Desde jan/2026</span><span class="fact__value">Synchro4Me</span></li>
+            <li class="fact reveal"><span class="fact__label">Módulos fiscais</span><span class="fact__value">ICMS/IPI · REINF · PIS/Cofins</span></li>
+            <li class="fact reveal"><span class="fact__label">Agora</span><span class="fact__value">Squad de SDD com IA</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="destaques" class="section">
+      <div class="container">
+        <p class="eyebrow reveal">Projetos e experiências</p>
+        <h2 class="section__title reveal">Destaques</h2>
+        <p class="section__lead reveal">“Entre o fiscal e o IoT, gosto de aprender domínios novos rápido.”</p>
+
+        <div class="filters reveal" role="group" aria-label="Filtrar destaques">
+          <button type="button" class="chip is-active" data-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="chip" data-filter="trabalho" aria-pressed="false">Trabalho</button>
+          <button type="button" class="chip" data-filter="pesquisa" aria-pressed="false">Pesquisa e extensão</button>
+          <button type="button" class="chip" data-filter="projeto" aria-pressed="false">Projetos</button>
+          <button type="button" class="chip" data-filter="ensino" aria-pressed="false">Ensino</button>
+        </div>
+
+        <div class="grid">
+          <article class="tile reveal" data-cat="trabalho">
+            <span class="tile__cat">Trabalho · Frontend</span>
+            <h3>Synchro4Me</h3>
+            <p>Desenvolvimento e evolução de módulos fiscais (ICMS/IPI, Corporativo, EFD-REINF, PIS/Cofins), com foco em usabilidade de tabelas, filtros e formulários.</p>
+            <ul class="tags"><li>Frontend</li><li>UX</li><li>Fiscal</li></ul>
+          </article>
+
+          <article class="tile tile--feature reveal" data-cat="trabalho">
+            <span class="tile__cat">Trabalho · IA</span>
+            <h3>Squad de SDD</h3>
+            <p>Desenvolvimento orientado a especificações, com soluções apoiadas por inteligência artificial.</p>
+            <ul class="tags"><li>IA</li><li>Spec-Driven Development</li></ul>
+          </article>
+
+          <article class="tile reveal" data-cat="pesquisa">
+            <span class="tile__cat">Pesquisa · IoT</span>
+            <h3>Interconecta</h3>
+            <p>Sistema de irrigação com IoT usando LoRa e ESP8266, em parceria com o IFPB Campus Esperança. O relatório final está virando artigo científico.</p>
+            <ul class="tags"><li>IoT</li><li>LoRa</li><li>ESP8266</li></ul>
+          </article>
+
+          <article class="tile reveal" data-cat="pesquisa">
+            <span class="tile__cat">Extensão</span>
+            <h3>SheDevs</h3>
+            <p>Skills <code>shedevs-motion</code> e <code>shedevs-slides</code>, de minha autoria.</p>
+            <ul class="tags"><li>Skills</li><li>Motion</li><li>Slides</li></ul>
+            <a class="tile__link" href="https://github.com/jhenniferknc/skills-shedevs" target="_blank" rel="noopener">Ver no GitHub →</a>
+          </article>
+
+          <article class="tile reveal" data-cat="projeto">
+            <span class="tile__cat">Projeto · Mobile</span>
+            <h3>Cuidar.me</h3>
+            <p>App com persistência local e backend na nuvem, pensado para funcionar offline-first.</p>
+            <ul class="tags"><li>Mobile</li><li>Offline-first</li><li>Cloud</li></ul>
+          </article>
+
+          <article class="tile reveal" data-cat="ensino">
+            <span class="tile__cat">Ensino</span>
+            <h3>Minicurso de Figma</h3>
+            <p>Curso ministrado no hackathon da semana de tecnologia e inovação do IFPB.</p>
+            <ul class="tags"><li>Figma</li><li>Design</li></ul>
+          </article>
+        </div>
+      </div>
     </section>
   </main>
 
