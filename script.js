@@ -124,4 +124,71 @@ $$(".tile").forEach((tile) => {
     tile.style.setProperty("--my", `${e.clientY - r.top}px`);
   });
 });
+
+const CORES_LINGUAGEM = {
+  JavaScript: "#f1e05a", TypeScript: "#3178c6", Python: "#3572A5", Java: "#b07219",
+  HTML: "#e34c26", CSS: "#563d7c", Kotlin: "#A97BFF", Dart: "#00B4AB", Vue: "#41b883", C: "#555555",
+};
+
+async function carregarRepos() {
+  const box = $(".repos");
+  try {
+    const resp = await fetch(`https://api.github.com/users/${CONFIG.githubUser}/repos?sort=updated&per_page=30`);
+    if (!resp.ok) throw new Error(resp.status);
+    const repos = (await resp.json()).filter((r) => !r.fork && !r.archived && r.name.toLowerCase() !== CONFIG.githubUser.toLowerCase()).slice(0, 4);
+    if (!repos.length) throw new Error("vazio");
+
+    box.replaceChildren(...repos.map((r) => {
+      const a = document.createElement("a");
+      a.className = "repo reveal is-visible";
+      a.href = r.html_url;
+      a.target = "_blank";
+      a.rel = "noopener";
+
+      const nome = document.createElement("span");
+      nome.className = "repo__name";
+      nome.textContent = r.name;
+
+      const desc = document.createElement("span");
+      desc.className = "repo__desc";
+      desc.textContent = r.description || "Sem descrição.";
+
+      const meta = document.createElement("span");
+      meta.className = "repo__meta";
+      if (r.language) {
+        const lang = document.createElement("span");
+        lang.className = "repo__lang";
+        const bolinha = document.createElement("i");
+        bolinha.style.setProperty("--c", CORES_LINGUAGEM[r.language] || "");
+        lang.append(bolinha, r.language);
+        meta.append(lang);
+      }
+      const data = document.createElement("span");
+      data.textContent = `Atualizado em ${new Date(r.pushed_at || r.updated_at).toLocaleDateString("pt-BR", { month: "short", year: "numeric" })}`;
+      meta.append(data);
+      if (r.stargazers_count) {
+        const estrelas = document.createElement("span");
+        estrelas.textContent = `★ ${r.stargazers_count}`;
+        meta.append(estrelas);
+      }
+
+      a.append(nome, desc, meta);
+      return a;
+    }));
+  } catch (err) {
+    const p = document.createElement("p");
+    p.className = "repos__error";
+    p.textContent = "Não consegui carregar os repositórios agora. Veja direto no GitHub pelo botão abaixo.";
+    box.replaceChildren(p);
+  }
+}
+
+if ("IntersectionObserver" in window) {
+  const obs = new IntersectionObserver((ents) => {
+    if (ents.some((e) => e.isIntersecting)) { carregarRepos(); obs.disconnect(); }
+  }, { rootMargin: "400px" });
+  obs.observe($("#github"));
+} else {
+  carregarRepos();
+}
 $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
