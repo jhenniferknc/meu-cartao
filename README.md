@@ -2,7 +2,7 @@
 
 Bem-vindo(a)! Este é o meu cartão de visitas digital: uma página única, interativa e responsiva, feita com HTML, CSS e JavaScript puros (sem frameworks e sem etapa de build).
 
-🔗 **Acesse:** [jhenniferknc.github.io/MeuCartao](https://jhenniferknc.github.io/MeuCartao/)
+🔗 **Acesse:** https://jhenniferknc.github.io/meu-cartao/
 
 ## 🎨 Funcionalidades
 
