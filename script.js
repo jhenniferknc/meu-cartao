@@ -8,6 +8,8 @@ const CONFIG = {
   linkedin: "https://www.linkedin.com/in/jhennifer-kelly-870269258/",
   instagram: "https://instagram.com/jhenniferknc",
   email: "",
+  telefone: "+55 83 99929-8063",
+  whatsapp: "https://wa.me/5583999298063",
   frases: [
     "Desenvolvedora full stack",
     "Frontend com olhar de analista",
@@ -210,6 +212,7 @@ function baixarVCard() {
     `FN:${CONFIG.nome}`,
     `ORG:${CONFIG.empresa}`,
     `TITLE:${CONFIG.cargo}`,
+    CONFIG.telefone && `TEL;TYPE=CELL:${CONFIG.telefone}`,
     CONFIG.email && `EMAIL;TYPE=INTERNET:${CONFIG.email}`,
     `URL:${CONFIG.site}`,
     `URL;TYPE=GitHub:${CONFIG.github}`,
