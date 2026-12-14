@@ -1,33 +1,41 @@
 # Meu Cartão
 
-Bem vindo(a)! Este é um projeto simples de Cartão Interativo desenvolvido com HTML, CSS e JavaScript. 
+Bem-vindo(a)! Este é o meu cartão de visitas digital: uma página única, interativa e responsiva, feita com HTML, CSS e JavaScript puros (sem frameworks e sem etapa de build).
 
-## 📌 Tecnologias Utilizadas
-
-**HTML:** Estrutura do cartão
-
-**CSS:** Estilização e animações
-
-**JavaScript:** Interatividade
+🔗 **Acesse:** [jhenniferknc.github.io/MeuCartao](https://jhenniferknc.github.io/MeuCartao/)
 
 ## 🎨 Funcionalidades
 
-- ✔️ Design responsivo e moderno
-- ✔️ Animações suaves ao passar o mouse
-- ✔️ Elementos interativos que reagem a ações do usuário
-- ✔️ Código organizado e reutilizável
+- **Cartão 3D**: o cartão inclina e ganha brilho acompanhando o mouse
+- **Tema claro e escuro**: segue a preferência do sistema e lembra a escolha
+- **Texto digitando**: frases que se alternam no cartão
+- **Salvar contato**: baixa um vCard (`.vcf`) para salvar na agenda do celular
+- **QR code e compartilhar**: mostra um QR do cartão e usa o compartilhamento nativo no celular
+- **Destaques com filtro**: projetos e experiências por categoria
+- **Repositórios do GitHub**: carregados automaticamente pela API pública
+- **Fora da tela**: um botão que toca um acorde de violão (síntese Karplus-Strong com Web Audio)
+- **Acessibilidade**: contraste adequado, navegação por teclado, link "pular para o conteúdo" e respeito a quem prefere menos animação
+- **Prévia de link**: metadados Open Graph para aparecer bonito no WhatsApp e no LinkedIn
 
-## 🚀 Como Executar o Projeto
+## 📌 Tecnologias
 
-[Clique Aqui](https://jhenniferk.github.io/MeuCartao/)
+**HTML:** estrutura semântica e metadados
 
-## 💡 Melhorias Futuras
+**CSS:** variáveis para os temas, glassmorphism, grid/flexbox e animações
 
-- Adicionar novos estilos e temas
+**JavaScript:** interatividade, IntersectionObserver, Web Audio API e GitHub API
 
-- Melhorar a acessibilidade do cartão
+## ✏️ Como personalizar
 
-- Implementar mais animações interativas
+Os dados de contato ficam no objeto `CONFIG`, no topo do `script.js`. Preencha o campo `email` para ativar o botão "Copiar e-mail" e incluir o e-mail no contato salvo.
+
+## 🚀 Rodando localmente
+
+Basta abrir o `index.html` no navegador ou, para testar tudo (inclusive a busca no GitHub), servir a pasta:
+
+```bash
+python3 -m http.server 8000
+```
 
 ---
 
