@@ -8,6 +8,7 @@ const CONFIG = {
   linkedin: "https://www.linkedin.com/in/jhenniferknc/",
   instagram: "https://instagram.com/jhenniferknc",
   email: "",
+  reposDestaque: ["chat-noir", "skills-shedevs", "identificador-de-genero-musical", "agendamento-de-laboratorio"],
   telefone: "+55 83 99929-8063",
   whatsapp: "https://wa.me/5583999298063",
   frases: [
@@ -145,9 +146,11 @@ const CORES_LINGUAGEM = {
 async function carregarRepos() {
   const box = $(".repos");
   try {
-    const resp = await fetch(`https://api.github.com/users/${CONFIG.githubUser}/repos?sort=updated&per_page=30`);
+    const resp = await fetch(`https://api.github.com/users/${CONFIG.githubUser}/repos?sort=updated&per_page=100`);
     if (!resp.ok) throw new Error(resp.status);
-    const repos = (await resp.json()).filter((r) => !r.fork && !r.archived && r.name.toLowerCase() !== CONFIG.githubUser.toLowerCase()).slice(0, 4);
+    const todos = await resp.json();
+    const porNome = new Map(todos.map((r) => [r.name.toLowerCase(), r]));
+    const repos = CONFIG.reposDestaque.map((nome) => porNome.get(nome.toLowerCase())).filter(Boolean);
     if (!repos.length) throw new Error("vazio");
 
     box.replaceChildren(...repos.map((r) => {
