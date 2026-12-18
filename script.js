@@ -288,41 +288,165 @@ async function copiar(texto, aviso) {
   }
 }
 
-let audio;
-function tocarAcorde() {
-  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
-  const freqs = [82.41, 123.47, 164.81, 207.65, 246.94, 329.63];
-  const sr = audio.sampleRate;
-  const cordas = $$(".strings span").reverse();
+// Violão: índice 0 é a 6ª corda (Mi grave) e 5 é a 1ª (Mi agudo). null = corda abafada.
+const ACORDES = {
+  C: [null, 130.81, 164.81, 196.00, 261.63, 329.63],
+  D: [null, null, 146.83, 220.00, 293.66, 369.99],
+  E: [82.41, 123.47, 164.81, 207.65, 246.94, 329.63],
+  G: [98.00, 123.47, 146.83, 196.00, 246.94, 392.00],
+  A: [null, 110.00, 164.81, 220.00, 277.18, 329.63],
+};
+const NOTAS = ["Dó", "Dó♯", "Ré", "Ré♯", "Mi", "Fá", "Fá♯", "Sol", "Sol♯", "Lá", "Lá♯", "Si"];
+const nomeNota = (f) => NOTAS[Math.round(69 + 12 * Math.log2(f / 440)) % 12];
 
-  freqs.forEach((f, i) => {
-    const n = Math.floor(sr * 2.5);
-    const buffer = audio.createBuffer(1, n, sr);
-    const d = buffer.getChannelData(0);
-    const p = Math.round(sr / f);
-    for (let k = 0; k < p; k++) d[k] = Math.random() * 2 - 1;
-    for (let k = p; k < n; k++) d[k] = 0.996 * 0.5 * (d[k - p] + d[k - p + 1]);
+const cordas = $$(".string");
+const corda = (i) => cordas.find((c) => Number(c.dataset.corda) === i);
+let acorde = "E";
 
-    const src = audio.createBufferSource();
-    const ganho = audio.createGain();
-    ganho.gain.value = 0.18;
-    src.buffer = buffer;
-    src.connect(ganho).connect(audio.destination);
-    const atraso = i * 0.035;
-    src.start(audio.currentTime + atraso);
-
-    const corda = cordas[i];
-    if (corda && !reduzMovimento) {
-      setTimeout(() => {
-        corda.classList.remove("is-vibrating");
-        void corda.offsetWidth;
-        corda.classList.add("is-vibrating");
-      }, atraso * 1000);
-    }
+function escolherAcorde(chave) {
+  acorde = chave;
+  cordas.forEach((btn) => {
+    const f = ACORDES[chave][btn.dataset.corda];
+    const numero = 6 - Number(btn.dataset.corda);
+    btn.classList.toggle("is-muted", !f);
+    btn.setAttribute("aria-disabled", String(!f));
+    $(".string__note", btn).textContent = f ? nomeNota(f) : "×";
+    btn.setAttribute("aria-label", `${numero}ª corda, ${f ? nomeNota(f) : "abafada"}`);
+  });
+  $$(".chords .chip").forEach((c) => {
+    const on = c.dataset.chord === chave;
+    c.classList.toggle("is-active", on);
+    c.setAttribute("aria-pressed", String(on));
   });
 }
 
+// Sem um clique ou tecla antes, o navegador bloqueia o som: aí a corda só vibra.
+const podeTocarSom = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
+
+let audio;
+function tocarNota(f, atraso) {
+  if (!podeTocarSom()) return;
+  audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+  if (audio.state === "suspended") audio.resume();
+
+  // Síntese Karplus-Strong: ruído num laço com atraso e filtro soa como corda dedilhada.
+  const sr = audio.sampleRate;
+  const n = Math.floor(sr * 2.5);
+  const buffer = audio.createBuffer(1, n, sr);
+  const d = buffer.getChannelData(0);
+  const p = Math.round(sr / f);
+  for (let k = 0; k < p; k++) d[k] = Math.random() * 2 - 1;
+  for (let k = p; k < n; k++) d[k] = 0.996 * 0.5 * (d[k - p] + d[k - p + 1]);
+
+  const src = audio.createBufferSource();
+  const ganho = audio.createGain();
+  ganho.gain.value = 0.18;
+  src.buffer = buffer;
+  src.connect(ganho).connect(audio.destination);
+  src.start(audio.currentTime + atraso);
+}
+
+function tocarCorda(i, atraso = 0) {
+  const f = ACORDES[acorde][i];
+  if (!f) return;
+  tocarNota(f, atraso);
+
+  const btn = corda(i);
+  if (btn && !reduzMovimento) {
+    setTimeout(() => {
+      btn.classList.remove("is-vibrating");
+      void btn.offsetWidth;
+      btn.classList.add("is-vibrating");
+    }, atraso * 1000);
+  }
+}
+
+function tocarAcorde() {
+  for (let i = 0; i < 6; i++) tocarCorda(i, i * 0.035);
+}
+
+$$(".chords .chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    escolherAcorde(chip.dataset.chord);
+    tocarAcorde();
+  });
+});
+
+// Passar o mouse ou arrastar o dedo pelas cordas toca cada uma que for cruzada,
+// inclusive as do meio quando o movimento é rápido demais para cair em todas.
+const braco = $(".strings");
+let ultimaCorda = null;
+
+function cordaSob(e) {
+  const btn = cordas.find((c) => {
+    const r = c.getBoundingClientRect();
+    return e.clientY >= r.top && e.clientY < r.bottom;
+  });
+  return btn ? Number(btn.dataset.corda) : null;
+}
+
+function passarPor(atual) {
+  if (atual === null || atual === ultimaCorda) return;
+  if (ultimaCorda === null) {
+    tocarCorda(atual);
+  } else {
+    const passo = atual > ultimaCorda ? 1 : -1;
+    for (let i = ultimaCorda + passo, k = 0; ; i += passo, k++) {
+      tocarCorda(i, k * 0.012);
+      if (i === atual) break;
+    }
+  }
+  ultimaCorda = atual;
+}
+
+if (braco) {
+  escolherAcorde(acorde);
+  braco.addEventListener("pointerdown", (e) => {
+    ultimaCorda = cordaSob(e);
+    if (ultimaCorda !== null) tocarCorda(ultimaCorda);
+  });
+  braco.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "mouse" || e.buttons) passarPor(cordaSob(e));
+  });
+  ["pointerleave", "pointerup", "pointercancel"].forEach((tipo) => {
+    braco.addEventListener(tipo, (e) => {
+      if (tipo === "pointerup" && e.pointerType === "mouse") return;
+      ultimaCorda = null;
+    });
+  });
+  // Pelo teclado (Enter ou Espaço numa corda) o clique chega sem ponteiro.
+  braco.addEventListener("click", (e) => {
+    const btn = e.target.closest(".string");
+    if (btn && e.detail === 0) tocarCorda(Number(btn.dataset.corda));
+  });
+}
+
+const botaoVirar = $(".card__flip");
+async function virarCartao() {
+  const paraVerso = card.dataset.lado !== "verso";
+  const trocarFace = () => {
+    card.dataset.lado = paraVerso ? "verso" : "frente";
+    botaoVirar.setAttribute("aria-label", paraVerso ? "Voltar para a frente do cartão" : "Ver o verso do cartão");
+  };
+  if (reduzMovimento || !card.animate) return trocarFace();
+  if (card.classList.contains("is-flipping")) return;
+
+  // Gira até ficar de lado, troca a face sem ninguém ver e termina o giro.
+  card.classList.add("is-flipping");
+  const lado = paraVerso ? 90 : -90;
+  const ida = card.animate([{ rotate: "y 0deg" }, { rotate: `y ${lado}deg` }],
+    { duration: 220, easing: "cubic-bezier(.5, 0, .75, 0)", fill: "forwards" });
+  await ida.finished;
+  trocarFace();
+  const volta = card.animate([{ rotate: `y ${-lado}deg` }, { rotate: "y 0deg" }],
+    { duration: 420, easing: "cubic-bezier(.2, .8, .2, 1)" });
+  ida.cancel();
+  await volta.finished;
+  card.classList.remove("is-flipping");
+}
+
 const ACOES = {
+  flip: virarCartao,
   vcard: baixarVCard,
   qr: abrirQR,
   "close-qr": () => $("#qr-dialog").close(),

@@ -195,6 +195,39 @@ svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
 }
 .card.is-tilting .card__glare { opacity: 1; }
 
+/* Frente e verso ocupam a mesma célula: o cartão fica com a altura da maior face. */
+.card { display: grid; }
+.card__face { grid-area: 1 / 1; transform-style: preserve-3d; }
+.card[data-lado="verso"] .card__front,
+.card:not([data-lado="verso"]) .card__back { visibility: hidden; }
+
+.card__flip {
+  position: absolute; top: 16px; right: 16px; z-index: 2;
+  transform: translateZ(35px);
+}
+.card__flip:hover { transform: translateZ(35px) rotate(180deg); }
+.card__flip svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.card__back {
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  gap: 18px; text-align: left; padding: 8px 4px;
+}
+.card__back .eyebrow { margin-bottom: -12px; }
+.card__back-title {
+  font-size: 1.7rem; font-weight: 800;
+  background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+[data-theme="escuro"] .card__back-title { background: linear-gradient(135deg, #ff8cc6, #d8b4fe); -webkit-background-clip: text; background-clip: text; }
+
+.trivia { display: grid; gap: 10px; width: 100%; margin: 0; }
+.trivia__item {
+  padding: 10px 14px; border-radius: 14px;
+  background: var(--surface-strong); border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+}
+.trivia dt { font-size: .72rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+.trivia dd { margin: 2px 0 0; font-weight: 700; font-size: .93rem; line-height: 1.4; }
+
 @keyframes card-in {
   from { opacity: 0; translate: 0 30px; scale: .96; }
   to   { opacity: 1; translate: 0 0; scale: 1; }
@@ -431,23 +464,40 @@ svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
 .music__text > p:not(.eyebrow) { color: var(--muted); font-size: 1.05rem; }
 .music__text .eyebrow { margin-bottom: 0; }
 
+.chords { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.chip--sm { padding: 6px 14px; font-size: .82rem; }
+
 .strings {
-  display: flex; flex-direction: column; justify-content: space-between;
-  height: 180px; padding: 16px 0;
+  display: flex; flex-direction: column;
+  height: 200px; padding: 8px 0;
   border-radius: 18px;
+  touch-action: none; user-select: none; -webkit-user-select: none;
   background: linear-gradient(90deg, transparent 0 18%, rgba(0,0,0,.06) 18% 19%, transparent 19% 42%, rgba(0,0,0,.06) 42% 43%, transparent 43% 66%, rgba(0,0,0,.06) 66% 67%, transparent 67%),
               var(--accent-soft);
 }
-.strings span {
-  display: block; height: calc(1px + var(--i, 0) * 0.6px);
+.string {
+  flex: 1; display: flex; align-items: center; gap: 10px;
+  padding: 0 14px 0 12px; border: 0; background: none;
+  font: inherit; color: var(--muted); cursor: pointer;
+}
+.string:focus-visible { outline-offset: -3px; }
+.string__note { width: 2.4em; font-size: .72rem; font-weight: 700; text-align: left; transition: color .2s; }
+.string__line {
+  flex: 1; height: calc(1px + var(--i, 0) * 0.6px);
   background: linear-gradient(90deg, #d4a373, #f5d0a9, #d4a373);
   box-shadow: 0 1px 2px rgba(0, 0, 0, .2);
   transform-origin: center;
+  transition: opacity .2s;
 }
-.strings span:nth-child(1) { --i: 0; } .strings span:nth-child(2) { --i: 1; }
-.strings span:nth-child(3) { --i: 2; } .strings span:nth-child(4) { --i: 3; }
-.strings span:nth-child(5) { --i: 4; } .strings span:nth-child(6) { --i: 5; }
-.strings span.is-vibrating { animation: vibrate .08s linear 14 alternate; }
+.string:nth-child(1) { --i: 0; } .string:nth-child(2) { --i: 1; }
+.string:nth-child(3) { --i: 2; } .string:nth-child(4) { --i: 3; }
+.string:nth-child(5) { --i: 4; } .string:nth-child(6) { --i: 5; }
+.string.is-muted { cursor: default; }
+.string.is-muted .string__line { opacity: .3; }
+.string.is-vibrating .string__note { color: var(--accent); }
+.string.is-vibrating .string__line { animation: vibrate .08s linear 14 alternate; }
+
+.guitar__hint { margin-top: 10px; font-size: .8rem; color: var(--muted); text-align: center; }
 @keyframes vibrate { from { transform: translateY(-2px) scaleY(1.6); } to { transform: translateY(2px) scaleY(1.6); } }
 
 .cta {
@@ -510,7 +560,7 @@ svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
   .section { padding: 72px 16px; }
   .grid, .skills, .repos, .facts { grid-template-columns: 1fr; }
   .music { grid-template-columns: 1fr; padding: 28px 22px; }
-  .strings { height: 140px; }
+  .strings { height: 180px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
