@@ -475,3 +475,14 @@ $("#qr-dialog").addEventListener("click", (e) => {
 
 if (CONFIG.email) $$('[data-action="email"]').forEach((b) => (b.hidden = false));
 $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+const videos = $$(".tile__video");
+if (videos.length && !reduzMovimento && "IntersectionObserver" in window) {
+  const tocarQuandoVisivel = new IntersectionObserver((entradas) => {
+    entradas.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().catch(() => {});
+      else target.pause();
+    });
+  }, { threshold: 0.4 });
+  videos.forEach((v) => tocarQuandoVisivel.observe(v));
+}

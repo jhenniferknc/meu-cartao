@@ -369,7 +369,6 @@ svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 24px; }
 
 .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; grid-auto-flow: dense; }
-.tile--wide { grid-column: span 2; }
 .tile--photo { grid-row: span 2; }
 
 .tile {
@@ -393,9 +392,9 @@ svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
   position: relative; margin: -24px -24px 4px;
   aspect-ratio: 4 / 3; overflow: hidden;
 }
-.tile__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
-.tile:hover .tile__media img { transform: scale(1.04); }
-.tile__media figcaption {
+.tile__media img, .tile__media video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s var(--ease); }
+.tile:hover .tile__media img, .tile:hover .tile__media video { transform: scale(1.04); }
+.tile__media figcaption, .tile__media-label {
   position: absolute; left: 12px; bottom: 12px;
   padding: 4px 10px; border-radius: 999px;
   font-size: .72rem; font-weight: 600; color: #fff;
@@ -574,7 +573,6 @@ a.skill { color: inherit; text-decoration: none; }
   .socials svg { width: 20px; height: 20px; }
   .section { padding: 72px 16px; }
   .grid, .skills, .repos, .facts { grid-template-columns: 1fr; }
-  .tile--wide { grid-column: auto; }
   .tile--photo { grid-row: auto; }
   .music { grid-template-columns: 1fr; padding: 28px 22px; }
   .strings { height: 180px; }
