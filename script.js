@@ -142,12 +142,26 @@ const CORES_LINGUAGEM = {
   HTML: "#e34c26", CSS: "#563d7c", Kotlin: "#A97BFF", Dart: "#00B4AB", Vue: "#41b883", C: "#555555",
 };
 
+function contarHabilidades(repos) {
+  const contagem = {};
+  repos.forEach((r) => (r.topics || []).forEach((t) => { contagem[t] = (contagem[t] || 0) + 1; }));
+  $$(".skill[data-topic]").forEach((el) => {
+    const n = contagem[el.dataset.topic];
+    if (!n || $(".skill__count", el)) return;
+    const span = document.createElement("span");
+    span.className = "skill__count";
+    span.textContent = n === 1 ? "1 projeto" : `${n} projetos`;
+    el.append(span);
+  });
+}
+
 async function carregarRepos() {
   const box = $(".repos");
   try {
     const resp = await fetch(`https://api.github.com/users/${CONFIG.githubUser}/repos?sort=updated&per_page=100`);
     if (!resp.ok) throw new Error(resp.status);
     const todos = await resp.json();
+    contarHabilidades(todos);
     const porNome = new Map(todos.map((r) => [r.name.toLowerCase(), r]));
     const repos = CONFIG.reposDestaque.map((nome) => porNome.get(nome.toLowerCase())).filter(Boolean);
     if (!repos.length) throw new Error("vazio");
@@ -201,6 +215,7 @@ if ("IntersectionObserver" in window) {
   const obs = new IntersectionObserver((ents) => {
     if (ents.some((e) => e.isIntersecting)) { carregarRepos(); obs.disconnect(); }
   }, { rootMargin: "400px" });
+  obs.observe($("#habilidades"));
   obs.observe($("#github"));
 } else {
   carregarRepos();
