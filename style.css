@@ -41,8 +41,6 @@
 
 html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 
-/* Em telas largas, amplia a página toda (como o zoom do navegador),
-   mantendo sempre pelo menos 1280px de largura útil para o layout. */
 :root { --zoom: 1; }
 @media (min-width: 1440px) { :root { --zoom: 1.125; } }
 @media (min-width: 1600px) { :root { --zoom: 1.25; } }
@@ -195,7 +193,6 @@ svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
 }
 .card.is-tilting .card__glare { opacity: 1; }
 
-/* Frente e verso ocupam a mesma célula: o cartão fica com a altura da maior face. */
 .card { display: grid; }
 .card__face { grid-area: 1 / 1; transform-style: preserve-3d; }
 .card[data-lado="verso"] .card__front,

@@ -302,7 +302,6 @@ async function copiar(texto, aviso) {
   }
 }
 
-// Violão: índice 0 é a 6ª corda (Mi grave) e 5 é a 1ª (Mi agudo). null = corda abafada.
 const ACORDES = {
   C: [null, 130.81, 164.81, 196.00, 261.63, 329.63],
   D: [null, null, 146.83, 220.00, 293.66, 369.99],
@@ -334,7 +333,6 @@ function escolherAcorde(chave) {
   });
 }
 
-// Sem um clique ou tecla antes, o navegador bloqueia o som: aí a corda só vibra.
 const podeTocarSom = () => !navigator.userActivation || navigator.userActivation.hasBeenActive;
 
 let audio;
@@ -343,7 +341,6 @@ function tocarNota(f, atraso) {
   audio = audio || new (window.AudioContext || window.webkitAudioContext)();
   if (audio.state === "suspended") audio.resume();
 
-  // Síntese Karplus-Strong: ruído num laço com atraso e filtro soa como corda dedilhada.
   const sr = audio.sampleRate;
   const n = Math.floor(sr * 2.5);
   const buffer = audio.createBuffer(1, n, sr);
@@ -386,8 +383,6 @@ $$(".chords .chip").forEach((chip) => {
   });
 });
 
-// Passar o mouse ou arrastar o dedo pelas cordas toca cada uma que for cruzada,
-// inclusive as do meio quando o movimento é rápido demais para cair em todas.
 const braco = $(".strings");
 let ultimaCorda = null;
 
@@ -428,7 +423,6 @@ if (braco) {
       ultimaCorda = null;
     });
   });
-  // Pelo teclado (Enter ou Espaço numa corda) o clique chega sem ponteiro.
   braco.addEventListener("click", (e) => {
     const btn = e.target.closest(".string");
     if (btn && e.detail === 0) tocarCorda(Number(btn.dataset.corda));
@@ -445,7 +439,6 @@ async function virarCartao() {
   if (reduzMovimento || !card.animate) return trocarFace();
   if (card.classList.contains("is-flipping")) return;
 
-  // Gira até ficar de lado, troca a face sem ninguém ver e termina o giro.
   card.classList.add("is-flipping");
   const lado = paraVerso ? 90 : -90;
   const ida = card.animate([{ rotate: "y 0deg" }, { rotate: `y ${lado}deg` }],
