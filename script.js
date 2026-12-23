@@ -457,7 +457,6 @@ const ACOES = {
   qr: abrirQR,
   "close-qr": () => $("#qr-dialog").close(),
   share: compartilhar,
-  email: () => copiar(CONFIG.email, "E-mail copiado!"),
   strum: tocarAcorde,
 };
 
@@ -472,7 +471,6 @@ $("#qr-dialog").addEventListener("click", (e) => {
   if (e.target === e.currentTarget && fora) e.currentTarget.close();
 });
 
-if (CONFIG.email) $$('[data-action="email"]').forEach((b) => (b.hidden = false));
 $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
 
 const videos = $$(".tile__video");

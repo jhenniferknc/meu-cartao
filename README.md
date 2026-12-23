@@ -28,7 +28,7 @@ Bem-vindo(a)! Este é o meu cartão de visitas digital: uma página única, inte
 
 ## ✏️ Como personalizar
 
-Os dados de contato ficam no objeto `CONFIG`, no topo do `script.js`. Preencha o campo `email` para ativar o botão "Copiar e-mail" e incluir o e-mail no contato salvo.
+Os dados de contato ficam no objeto `CONFIG`, no topo do `script.js`. Preencha o campo `email` para incluir o e-mail no contato salvo.
 
 ## 🚀 Rodando localmente
 
