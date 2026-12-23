@@ -287,7 +287,7 @@ svg { width: 1.15em; height: 1.15em; flex-shrink: 0; }
 
 .card__bio { margin-top: 14px; color: var(--muted); font-size: .95rem; }
 
-.socials { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; transform: translateZ(20px); }
+.socials { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 22px; transform: translateZ(20px); }
 .socials li { display: grid; }
 .socials a {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;

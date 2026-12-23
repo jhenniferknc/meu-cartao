@@ -9,8 +9,6 @@ const CONFIG = {
   instagram: "https://instagram.com/jhenniferknc",
   email: "",
   reposDestaque: ["chat-noir", "skills-shedevs", "identificador-de-genero-musical", "agendamento-de-laboratorio"],
-  telefone: "+55 83 99929-8063",
-  whatsapp: "https://wa.me/5583999298063",
   frases: [
     "Desenvolvedora full stack",
     "Explorando IA com SDD",
@@ -230,7 +228,6 @@ function baixarVCard() {
     `FN:${CONFIG.nome}`,
     `ORG:${CONFIG.empresa}`,
     `TITLE:${CONFIG.cargo}`,
-    CONFIG.telefone && `TEL;TYPE=CELL:${CONFIG.telefone}`,
     CONFIG.email && `EMAIL;TYPE=INTERNET:${CONFIG.email}`,
     `URL:${CONFIG.site}`,
     `URL;TYPE=GitHub:${CONFIG.github}`,
