@@ -13,7 +13,6 @@ const CONFIG = {
   whatsapp: "https://wa.me/5583999298063",
   frases: [
     "Desenvolvedora full stack",
-    "Frontend com olhar de analista",
     "Explorando IA com SDD",
     "Código, design e um pouco de música",
   ],
