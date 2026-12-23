@@ -1,13 +1,10 @@
 const CONFIG = {
   nome: "Jhennifer Kelly",
-  cargo: "Desenvolvedora full stack",
-  empresa: "Synchro",
   site: "https://jhenniferknc.github.io/meu-cartao-digital/",
   github: "https://github.com/jhenniferknc",
   githubUser: "jhenniferknc",
   linkedin: "https://www.linkedin.com/in/jhenniferknc/",
   instagram: "https://instagram.com/jhenniferknc",
-  email: "",
   reposDestaque: ["chat-noir", "skills-shedevs", "identificador-de-genero-musical", "agendamento-de-laboratorio"],
   frases: [
     "Desenvolvedora full stack",
@@ -219,35 +216,6 @@ if ("IntersectionObserver" in window) {
   carregarRepos();
 }
 
-function baixarVCard() {
-  const [primeiro, ...resto] = CONFIG.nome.split(" ");
-  const linhas = [
-    "BEGIN:VCARD",
-    "VERSION:3.0",
-    `N:${resto.join(" ")};${primeiro};;;`,
-    `FN:${CONFIG.nome}`,
-    `ORG:${CONFIG.empresa}`,
-    `TITLE:${CONFIG.cargo}`,
-    CONFIG.email && `EMAIL;TYPE=INTERNET:${CONFIG.email}`,
-    `URL:${CONFIG.site}`,
-    `URL;TYPE=GitHub:${CONFIG.github}`,
-    `URL;TYPE=LinkedIn:${CONFIG.linkedin}`,
-    `X-SOCIALPROFILE;TYPE=instagram:${CONFIG.instagram}`,
-    "END:VCARD",
-  ].filter(Boolean);
-
-  const blob = new Blob([linhas.join("\r\n")], { type: "text/vcard;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "jhennifer-kelly.vcf";
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  showMessage("Contato baixado. Abra o arquivo para salvar na agenda.");
-}
-
 function carregarScript(src) {
   return new Promise((ok, falha) => {
     const s = document.createElement("script");
@@ -453,7 +421,6 @@ async function virarCartao() {
 
 const ACOES = {
   flip: virarCartao,
-  vcard: baixarVCard,
   qr: abrirQR,
   "close-qr": () => $("#qr-dialog").close(),
   share: compartilhar,

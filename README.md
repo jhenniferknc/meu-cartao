@@ -10,7 +10,6 @@ Bem-vindo(a)! Este é o meu cartão de visitas digital: uma página única, inte
 - **Frente e verso**: um botão gira o cartão e mostra curiosidades para quebrar o gelo
 - **Tema claro e escuro**: segue a preferência do sistema e lembra a escolha
 - **Texto digitando**: frases que se alternam no cartão
-- **Salvar contato**: baixa um vCard (`.vcf`) para salvar na agenda do celular
 - **QR code e compartilhar**: mostra um QR do cartão e usa o compartilhamento nativo no celular
 - **Destaques com filtro**: projetos e experiências por categoria
 - **Repositórios do GitHub**: carregados automaticamente pela API pública
@@ -28,7 +27,7 @@ Bem-vindo(a)! Este é o meu cartão de visitas digital: uma página única, inte
 
 ## ✏️ Como personalizar
 
-Os dados de contato ficam no objeto `CONFIG`, no topo do `script.js`. Preencha o campo `email` para incluir o e-mail no contato salvo.
+Os links, as frases do cartão e os repositórios em destaque ficam no objeto `CONFIG`, no topo do `script.js`.
 
 ## 🚀 Rodando localmente
 
