@@ -514,6 +514,41 @@ a.skill { color: inherit; text-decoration: none; }
 .guitar__hint { margin-top: 10px; font-size: .8rem; color: var(--muted); text-align: center; }
 @keyframes vibrate { from { transform: translateY(-2px) scaleY(1.6); } to { transform: translateY(2px) scaleY(1.6); } }
 
+.song {
+  display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: center;
+  margin-top: 16px; padding: 36px 40px; border-radius: 32px;
+  background: var(--surface); border: 1px solid var(--border);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+}
+.song__vinyl { position: relative; width: 200px; height: 200px; flex-shrink: 0; border-radius: 50%; }
+.song__vinyl::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(from 30deg, transparent 0 8%, rgba(255,255,255,.14) 12%, transparent 18% 58%, rgba(255,255,255,.09) 62%, transparent 68%);
+}
+.song__disc {
+  position: absolute; inset: 0; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background:
+    radial-gradient(circle, transparent 0 69%, rgba(255,255,255,.07) 69.5% 70%, transparent 70.5%),
+    repeating-radial-gradient(circle, #141014 0 1.5px, #221a20 1.5px 3px);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .6), inset 0 0 0 3px #0b080a, inset 0 0 0 4px rgba(255,255,255,.08);
+  animation: girar 4s linear infinite;
+}
+.song__label { width: 44%; height: 44%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #0b080a; }
+.song__disc::after {
+  content: ""; position: absolute; top: 50%; left: 50%; width: 7px; height: 7px;
+  margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: #0b080a;
+}
+@keyframes girar { to { transform: rotate(360deg); } }
+
+.song__info { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.song__info .eyebrow { margin-bottom: 0; }
+.song__title { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800; line-height: 1.1; }
+.song__meta { color: var(--muted); font-weight: 600; }
+.song__meta cite { font-style: italic; }
+.song__fact { color: var(--muted); max-width: 60ch; }
+.song__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+
 .cta {
   text-align: center; padding: 56px 24px; border-radius: 32px;
   background: var(--surface); border: 1px solid var(--border);
@@ -575,6 +610,10 @@ a.skill { color: inherit; text-decoration: none; }
   .grid, .skills, .repos, .facts { grid-template-columns: 1fr; }
   .tile--photo { grid-row: auto; }
   .music { grid-template-columns: 1fr; padding: 28px 22px; }
+  .song { grid-template-columns: 1fr; justify-items: center; gap: 24px; padding: 28px 22px; }
+  .song__vinyl { width: 160px; height: 160px; }
+  .chords { gap: 5px; }
+  .chords .chip--sm { padding: 6px 10px; }
   .strings { height: 180px; }
 }
 

@@ -403,7 +403,7 @@
           <div class="music__text">
             <p class="eyebrow">Fora da tela</p>
             <h2 class="section__title">Código, design e um pouco de música.</h2>
-            <p>Toco violão, guitarra, pandeiro, baixo e o que mais aparecer pela frente.</p>
+            <p>Toco violão, guitarra, pandeiro, baixo e desenrolo o que mais aparecer pela frente. ;D</p>
             <button class="btn btn--primary" type="button" data-action="strum">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
               Tocar um acorde
@@ -411,11 +411,13 @@
           </div>
           <div class="guitar">
             <div class="chords" role="group" aria-label="Escolher acorde">
-              <button type="button" class="chip chip--sm" data-chord="C" aria-pressed="false">Dó</button>
-              <button type="button" class="chip chip--sm" data-chord="D" aria-pressed="false">Ré</button>
-              <button type="button" class="chip chip--sm is-active" data-chord="E" aria-pressed="true">Mi</button>
-              <button type="button" class="chip chip--sm" data-chord="G" aria-pressed="false">Sol</button>
-              <button type="button" class="chip chip--sm" data-chord="A" aria-pressed="false">Lá</button>
+              <button type="button" class="chip chip--sm" data-chord="C" aria-pressed="false" aria-label="Dó maior" title="Dó maior">C</button>
+              <button type="button" class="chip chip--sm" data-chord="D" aria-pressed="false" aria-label="Ré maior" title="Ré maior">D</button>
+              <button type="button" class="chip chip--sm is-active" data-chord="E" aria-pressed="true" aria-label="Mi maior" title="Mi maior">E</button>
+              <button type="button" class="chip chip--sm" data-chord="F" aria-pressed="false" aria-label="Fá maior" title="Fá maior">F</button>
+              <button type="button" class="chip chip--sm" data-chord="G" aria-pressed="false" aria-label="Sol maior" title="Sol maior">G</button>
+              <button type="button" class="chip chip--sm" data-chord="A" aria-pressed="false" aria-label="Lá maior" title="Lá maior">A</button>
+              <button type="button" class="chip chip--sm" data-chord="B" aria-pressed="false" aria-label="Si maior" title="Si maior">B</button>
             </div>
             <div class="strings" role="group" aria-label="Cordas do violão">
               <button type="button" class="string" data-corda="5"><span class="string__note"></span><span class="string__line"></span></button>
@@ -426,6 +428,23 @@
               <button type="button" class="string" data-corda="0"><span class="string__note"></span><span class="string__line"></span></button>
             </div>
             <p class="guitar__hint">Clique nas cordas ou passe o mouse (ou o dedo) por elas.</p>
+          </div>
+        </div>
+
+        <div class="song reveal" aria-labelledby="song-titulo">
+          <div class="song__vinyl" aria-hidden="true">
+            <div class="song__disc">
+              <img class="song__label" src="images/gnr-logo.webp" alt="" width="320" height="320" loading="lazy" decoding="async">
+            </div>
+          </div>
+          <div class="song__info">
+            <p class="eyebrow">Minha música favorita</p>
+            <h3 class="song__title" id="song-titulo">Sweet Child O' Mine</h3>
+            <p class="song__meta">Guns N' Roses · <cite>Appetite for Destruction</cite> (1987)</p>
+            <p class="song__fact">O riff da introdução começou como brincadeira: era um exercício de aquecimento que o Slash tocava num ensaio, e a banda decidiu transformá-lo em música.</p>
+            <div class="song__actions">
+              <a class="btn btn--primary" href="https://open.spotify.com/search/Sweet%20Child%20O'%20Mine%20Guns%20N'%20Roses" target="_blank" rel="noopener">Ouvir no Spotify</a>
+            </div>
           </div>
         </div>
       </div>
